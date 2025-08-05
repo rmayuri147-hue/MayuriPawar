@@ -1,0 +1,42 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+years = [2003, 2007, 2011, 2015, 2019]
+x = np.arange(len(years))
+
+sachin = [1141, 1425, 850, 0, 0]
+kohli = [0, 1020, 1380, 1200, 1268]
+sehwag = [1005, 1340, 920, 0, 0]
+
+colors = {
+    "sachin": "#FFDAB9",
+    "kohli": "#ADD8E6",
+    "sehwag": "#D8BFD8"
+}
+
+plt.bar(x - 0.25, sachin, width=0.25, label="Sachin", color=colors["sachin"])
+plt.bar(x, kohli, width=0.25, label="Kohli", color=colors["kohli"])
+plt.bar(x + 0.25, sehwag, width=0.25, label="Sehwag", color=colors["sehwag"])
+
+plt.xticks(x, years)
+plt.title("Runs per Year")
+plt.xlabel("Year")
+plt.ylabel("Runs")
+plt.legend()
+plt.grid(axis='y', linestyle='--', alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+players = ["Sachin", "Kohli", "Sehwag"]
+debut_runs = [
+    sum([500, 850, 600, 750, 1100]),
+    sum([500, 1020, 1100, 1200, 950]),
+    sum([600, 780, 830, 900, 920])
+]
+
+plt.barh(players, debut_runs, color=[colors["sachin"], colors["kohli"], colors["sehwag"]])
+plt.title("Debut 5-Year Total Runs")
+plt.xlabel("Total Runs")
+plt.grid(axis='x', linestyle='--', alpha=0.3)
+plt.tight_layout()
+plt.show()
